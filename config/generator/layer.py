@@ -14,13 +14,12 @@ class Layer:
   Concrete resolved layer for a specific keyboard and context.
   """
 
-  def __init__(
-      self, name: str, keyboard: Keyboard, key_map: Dict[str, Key], display_name: str = ""
-  ):
+  def __init__(self, name: str, keyboard: Keyboard, key_map: Dict[str, Key], display_name: str = "", fill: Key = none):
     self.name = name
     self.keyboard = keyboard
     self.key_map = key_map
     self.display_name = display_name or name
+    self.fill = fill
 
   def render_dts(self, indent: str = "        ") -> str:
     lines = [
@@ -33,7 +32,7 @@ class Layer:
       left_keys = []
       right_keys = []
       for alias in row:
-        key_obj = self.key_map.get(alias, none)
+        key_obj = self.key_map.get(alias, self.fill)
         code = key_obj.code if isinstance(key_obj, Key) else str(key_obj)
         if alias.startswith("L"):
           left_keys.append(code)
@@ -126,6 +125,7 @@ class CtxLayer:
       thumbs: Optional[Tuple[List[Any], List[Any]]] = None,
       condition: Optional[List[Union["CtxLayer", str]]] = None,
       transparent_thumbs: bool = False,
+      fill: Key = none,
       register: bool = True,
   ):
     self.name = name
@@ -133,6 +133,7 @@ class CtxLayer:
     self.thumbs: Optional[Tuple[List[Any], List[Any]]] = thumbs
     self.condition = condition
     self.transparent_thumbs = transparent_thumbs
+    self.fill = fill
     if register and self not in CtxLayer._registry:
       CtxLayer._registry.append(self)
 
@@ -146,11 +147,19 @@ class CtxLayer:
 
   def init(
       self,
+      source: Optional["CtxLayer"] = None,
       rows: Optional[List[Tuple[List[Any], List[Any]]]] = None,
       thumbs: Optional[Tuple[List[Any], List[Any]]] = None,
       condition: Optional[List[Union["CtxLayer", str]]] = None,
       transparent_thumbs: bool = False,
+      fill: Key = none,
   ) -> "CtxLayer":
+    if source is not None:
+      self.rows = source.rows
+      self.thumbs = source.thumbs
+      self.condition = source.condition
+      self.transparent_thumbs = source.transparent_thumbs
+      self.fill = source.fill
     if rows is not None:
       self.rows = rows
     if thumbs is not None:
@@ -159,6 +168,7 @@ class CtxLayer:
       self.condition = condition
     if transparent_thumbs:
       self.transparent_thumbs = transparent_thumbs
+    self.fill = fill
     return self
 
   def get_layer_name(self, ctx_idx: int = 0, total_contexts: int = 1) -> str:
@@ -215,19 +225,14 @@ class CtxLayer:
       for alias, val in thumb_mapping.items():
         key_map[alias] = self._resolve_val(val, ctx_idx, layer_indices, total_contexts)
 
-    # 3. Fill any unmapped positions with &none
+    # 3. Fill any unmapped positions with the specified fill
     for alias in keyboard.pos_map:
       if alias not in key_map:
-        key_map[alias] = none
+        key_map[alias] = self.fill
 
     layer_name = self.get_layer_name(ctx_idx, total_contexts)
     display_name = f"{self.name} {ctx_idx}" if total_contexts > 1 else self.name
-    return Layer(
-        name=layer_name,
-        keyboard=keyboard,
-        key_map=key_map,
-        display_name=display_name,
-    )
+    return Layer(name=layer_name, keyboard=keyboard, key_map=key_map, display_name=display_name, fill=self.fill)
 
   def _resolve_val(
       self,
@@ -244,11 +249,7 @@ class CtxLayer:
       return val
     if hasattr(val, "name"):
       # A Node or Layer instance
-      if (
-          hasattr(val, "max_contexts")
-          and callable(getattr(val, "max_contexts"))
-          and val.max_contexts() > 1
-      ):
+      if hasattr(val, "max_contexts") and callable(getattr(val, "max_contexts")) and val.max_contexts() > 1:
         return Key(f"&{val.name}_{ctx_idx}")
       if hasattr(val, "get_layer_name") and callable(getattr(val, "get_layer_name")):
         return Key(f"&{val.get_layer_name(ctx_idx, total_contexts)}")
