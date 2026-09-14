@@ -49,6 +49,21 @@ include:
     artifact-name: cygnus_right
     cmake_args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
 
+  - board: nice_nano//zmk
+    shield: tbk_central_dongle dongle_display
+    artifact-name: tbk_dongle
+  - board: nice_nano//zmk
+    shield: tbk_central_left
+    artifact-name: tbk_central_left
+  - board: nice_nano//zmk
+    shield: tbk_peripheral_left
+    artifact-name: tbk_left
+    cmake_args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+  - board: nice_nano//zmk
+    shield: tbk_peripheral_right
+    artifact-name: tbk_right
+    cmake_args: -DCONFIG_ZMK_SPLIT=y -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+
   - board: xiao_ble//zmk
     shield: settings_reset
     artifact-name: settings_reset_xiao

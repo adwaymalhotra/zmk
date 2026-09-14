@@ -1,0 +1,13 @@
+file_format: "1"
+id: tbk
+name: TBK
+type: shield
+url: https://github.com/adwaymalhotra/zmk
+requires: [pro_micro]
+features:
+  - keys
+siblings:
+  - tbk_central_dongle
+  - tbk_central_left
+  - tbk_peripheral_left
+  - tbk_peripheral_right

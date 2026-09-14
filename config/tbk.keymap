@@ -1,0 +1,1060 @@
+// Auto-generated ZMK Keymap by Python generator system. DO NOT EDIT DIRECTLY.
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <zmk-helpers/helper.h>
+#include "keys_en_gb_extended.h"
+
+#define PRIOR_IDLE_MS 160
+#define QUICK_TAP_MS 175
+#define TAPPING_TERM 200
+
+#undef COMBO_TERM
+#define COMBO_TERM 50
+
+#define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29
+#define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
+#define THUMBS 36 37 38 39 40 41
+
+/* Base Behavior Config */
+&sk {
+    release-after-ms = <1000>;
+    quick-release;
+};
+
+&lt {
+    tapping-term-ms = <TAPPING_TERM>;
+    quick-tap-ms = <QUICK_TAP_MS>;
+    flavor = "hold-preferred";
+};
+
+&mt {
+    tapping-term-ms = <TAPPING_TERM>;
+    quick-tap-ms = <QUICK_TAP_MS>;
+    flavor = "hold-preferred";
+};
+
+&caps_word {
+    continue-list = <UNDERSCORE MINUS BACKSPACE DELETE>;
+    /delete-property/ ignore-modifiers;
+};
+
+/* Layer Ids */
+#define Graphite_0 0
+#define Graphite_1 1
+#define Qwerty_0 2
+#define Qwerty_1 3
+#define Nav_0 4
+#define Nav_1 5
+#define Sym_0 6
+#define Sym_1 7
+#define Fn_0 8
+#define Fn_1 9
+#define FnDirect_0 10
+#define FnDirect_1 11
+#define sys_0 12
+#define sys_1 13
+
+/ {
+    macros {
+        uc_deg: uc_deg {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp RALT>, <&kp O>, <&kp O>;
+        };
+        uc_gbp: uc_gbp {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp RALT>, <&kp LS(L)>, <&kp EQL>;
+        };
+        uc_eur: uc_eur {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp RALT>, <&kp C>, <&kp EQL>;
+        };
+        uc_rup: uc_rup {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp RALT>, <&kp R>, <&kp EQL>;
+        };
+        vi_sav: vi_sav {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <20>;
+            bindings = <&kp ESC>, <&kp COLON>, <&kp W>, <&kp RET>;
+        };
+        find: find {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(F)>;
+        };
+        pre_wor: pre_wor {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(LEFT)>;
+        };
+        nex_wor: nex_wor {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(RIGHT)>;
+        };
+        pre_tab: pre_tab {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(LS(TAB))>;
+        };
+        nex_tab: nex_tab {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(TAB)>;
+        };
+        pre_dsk: pre_dsk {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(LG(LEFT))>;
+        };
+        nex_dsk: nex_dsk {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(LG(RIGHT))>;
+        };
+        cut: cut {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(X)>;
+        };
+        copy: copy {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(C)>;
+        };
+        paste: paste {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(V)>;
+        };
+        half_dn: half_dn {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(D)>;
+        };
+        half_up: half_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(U)>;
+        };
+        del_wor: del_wor {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(BSPC)>;
+        };
+        macro_LCTL_Nav_0: macro_LCTL_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LCTL>, <&macro_pause_for_release>, <&macro_release &sk LCTL>, <&macro_release &mo Nav_0>;
+        };
+        macro_LGUI_Nav_1: macro_LGUI_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LGUI>, <&macro_pause_for_release>, <&macro_release &sk LGUI>, <&macro_release &mo Nav_1>;
+        };
+        macro_LGUI_Nav_0: macro_LGUI_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LGUI>, <&macro_pause_for_release>, <&macro_release &sk LGUI>, <&macro_release &mo Nav_0>;
+        };
+        macro_LCTL_Nav_1: macro_LCTL_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LCTL>, <&macro_pause_for_release>, <&macro_release &sk LCTL>, <&macro_release &mo Nav_1>;
+        };
+        macro_LALT_Nav_0: macro_LALT_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &mo Nav_0>;
+        };
+        macro_LALT_Nav_1: macro_LALT_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &mo Nav_1>;
+        };
+        macro_LSHFT_Nav_0: macro_LSHFT_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &mo Nav_0>;
+        };
+        macro_LSHFT_Nav_1: macro_LSHFT_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &mo Nav_1>;
+        };
+        macro_LGUI_LCTL_Nav_0: macro_LGUI_LCTL_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LGUI>, <&macro_press &sk LCTL>, <&macro_pause_for_release>, <&macro_release &sk LCTL>, <&macro_release &sk LGUI>, <&macro_release &mo Nav_0>;
+        };
+        macro_LCTL_LGUI_Nav_1: macro_LCTL_LGUI_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LCTL>, <&macro_press &sk LGUI>, <&macro_pause_for_release>, <&macro_release &sk LGUI>, <&macro_release &sk LCTL>, <&macro_release &mo Nav_1>;
+        };
+        macro_LGUI_LALT_Nav_0: macro_LGUI_LALT_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LGUI>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LGUI>, <&macro_release &mo Nav_0>;
+        };
+        macro_LCTL_LALT_Nav_1: macro_LCTL_LALT_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LCTL>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LCTL>, <&macro_release &mo Nav_1>;
+        };
+        macro_LGUI_LSHFT_Nav_0: macro_LGUI_LSHFT_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LGUI>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LGUI>, <&macro_release &mo Nav_0>;
+        };
+        macro_LCTL_LSHFT_Nav_1: macro_LCTL_LSHFT_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LCTL>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LCTL>, <&macro_release &mo Nav_1>;
+        };
+        macro_LCTL_LALT_Nav_0: macro_LCTL_LALT_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LCTL>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LCTL>, <&macro_release &mo Nav_0>;
+        };
+        macro_LGUI_LALT_Nav_1: macro_LGUI_LALT_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LGUI>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LGUI>, <&macro_release &mo Nav_1>;
+        };
+        macro_LCTL_LSHFT_Nav_0: macro_LCTL_LSHFT_Nav_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_0>, <&macro_press &sk LCTL>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LCTL>, <&macro_release &mo Nav_0>;
+        };
+        macro_LGUI_LSHFT_Nav_1: macro_LGUI_LSHFT_Nav_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Nav_1>, <&macro_press &sk LGUI>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LGUI>, <&macro_release &mo Nav_1>;
+        };
+        macro_LCTL_Sym_0: macro_LCTL_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LCTL>, <&macro_pause_for_release>, <&macro_release &sk LCTL>, <&macro_release &mo Sym_0>;
+        };
+        macro_LGUI_Sym_1: macro_LGUI_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LGUI>, <&macro_pause_for_release>, <&macro_release &sk LGUI>, <&macro_release &mo Sym_1>;
+        };
+        macro_LGUI_Sym_0: macro_LGUI_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LGUI>, <&macro_pause_for_release>, <&macro_release &sk LGUI>, <&macro_release &mo Sym_0>;
+        };
+        macro_LCTL_Sym_1: macro_LCTL_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LCTL>, <&macro_pause_for_release>, <&macro_release &sk LCTL>, <&macro_release &mo Sym_1>;
+        };
+        macro_LALT_Sym_0: macro_LALT_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &mo Sym_0>;
+        };
+        macro_LALT_Sym_1: macro_LALT_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &mo Sym_1>;
+        };
+        macro_LSHFT_Sym_0: macro_LSHFT_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &mo Sym_0>;
+        };
+        macro_LSHFT_Sym_1: macro_LSHFT_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &mo Sym_1>;
+        };
+        macro_LGUI_LCTL_Sym_0: macro_LGUI_LCTL_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LGUI>, <&macro_press &sk LCTL>, <&macro_pause_for_release>, <&macro_release &sk LCTL>, <&macro_release &sk LGUI>, <&macro_release &mo Sym_0>;
+        };
+        macro_LCTL_LGUI_Sym_1: macro_LCTL_LGUI_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LCTL>, <&macro_press &sk LGUI>, <&macro_pause_for_release>, <&macro_release &sk LGUI>, <&macro_release &sk LCTL>, <&macro_release &mo Sym_1>;
+        };
+        macro_LGUI_LALT_Sym_0: macro_LGUI_LALT_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LGUI>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LGUI>, <&macro_release &mo Sym_0>;
+        };
+        macro_LCTL_LALT_Sym_1: macro_LCTL_LALT_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LCTL>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LCTL>, <&macro_release &mo Sym_1>;
+        };
+        macro_LGUI_LSHFT_Sym_0: macro_LGUI_LSHFT_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LGUI>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LGUI>, <&macro_release &mo Sym_0>;
+        };
+        macro_LCTL_LSHFT_Sym_1: macro_LCTL_LSHFT_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LCTL>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LCTL>, <&macro_release &mo Sym_1>;
+        };
+        macro_LCTL_LALT_Sym_0: macro_LCTL_LALT_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LCTL>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LCTL>, <&macro_release &mo Sym_0>;
+        };
+        macro_LGUI_LALT_Sym_1: macro_LGUI_LALT_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LGUI>, <&macro_press &sk LALT>, <&macro_pause_for_release>, <&macro_release &sk LALT>, <&macro_release &sk LGUI>, <&macro_release &mo Sym_1>;
+        };
+        macro_LCTL_LSHFT_Sym_0: macro_LCTL_LSHFT_Sym_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_0>, <&macro_press &sk LCTL>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LCTL>, <&macro_release &mo Sym_0>;
+        };
+        macro_LGUI_LSHFT_Sym_1: macro_LGUI_LSHFT_Sym_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings = <&macro_press &mo Sym_1>, <&macro_press &sk LGUI>, <&macro_press &sk LSHFT>, <&macro_pause_for_release>, <&macro_release &sk LSHFT>, <&macro_release &sk LGUI>, <&macro_release &mo Sym_1>;
+        };
+    };
+
+    behaviors {
+        hrm_l: hrm_l {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+            quick-tap-ms = <QUICK_TAP_MS>;
+            require-prior-idle-ms = <PRIOR_IDLE_MS>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+        };
+        hrm_r: hrm_r {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+            quick-tap-ms = <QUICK_TAP_MS>;
+            require-prior-idle-ms = <PRIOR_IDLE_MS>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+        };
+        hrl_l: hrl_l {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+            quick-tap-ms = <QUICK_TAP_MS>;
+            require-prior-idle-ms = <PRIOR_IDLE_MS>;
+            bindings = <&mo>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+        };
+        hrl_r: hrl_r {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+            quick-tap-ms = <QUICK_TAP_MS>;
+            require-prior-idle-ms = <PRIOR_IDLE_MS>;
+            bindings = <&mo>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+        };
+        thm: thm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+            quick-tap-ms = <QUICK_TAP_MS>;
+            require-prior-idle-ms = <PRIOR_IDLE_MS>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L KEYS_R THUMBS>;
+        };
+        thl: thl {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <TAPPING_TERM>;
+            quick-tap-ms = <QUICK_TAP_MS>;
+            require-prior-idle-ms = <PRIOR_IDLE_MS>;
+            bindings = <&mo>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L KEYS_R THUMBS>;
+        };
+        kt_off: kt_off {
+            compatible = "zmk,behavior-key-toggle";
+            #binding-cells = <1>;
+            toggle-mode = "off";
+        };
+        kt_on: kt_on {
+            compatible = "zmk,behavior-key-toggle";
+            #binding-cells = <1>;
+            toggle-mode = "on";
+        };
+        bsdel_0: bsdel_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BACKSPACE>, <&kp DELETE>;
+            mods = <(MOD_LALT|MOD_LGUI|MOD_LSFT)>;
+        };
+        bsdel_1: bsdel_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BACKSPACE>, <&kp DELETE>;
+            mods = <(MOD_LALT|MOD_LCTL|MOD_LSFT)>;
+        };
+        dlr_gbp: dlr_gbp {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DLLR>, <&uc_gbp>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        amps_eur: amps_eur {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp AMPS>, <&uc_eur>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        star_rup: star_rup {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp STAR>, <&uc_rup>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        dot_col: dot_col {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp COLON>;
+            mods = <(MOD_LSFT)>;
+        };
+        com_sem: com_sem {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp COMMA>, <&kp SEMICOLON>;
+            mods = <(MOD_LSFT)>;
+        };
+        sqt_dqt: sqt_dqt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp SQT>, <&kp GB_DQT>;
+            mods = <(MOD_LSFT)>;
+        };
+        lpar_lt: lpar_lt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp LPAR>, <&kp LT>;
+            mods = <(MOD_LSFT)>;
+        };
+        rpar_gt: rpar_gt {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp RPAR>, <&kp GT>;
+            mods = <(MOD_LSFT)>;
+        };
+        eql_left_0: eql_left_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp EQUAL>, <&kp LEFT>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        eql_left_1: eql_left_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp EQUAL>, <&kp LEFT>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        n4_down_0: n4_down_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N4>, <&kp DOWN>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        n4_down_1: n4_down_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N4>, <&kp DOWN>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        n5_up_0: n5_up_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N5>, <&kp UP>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        n5_up_1: n5_up_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N5>, <&kp UP>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        n6_right_0: n6_right_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N6>, <&kp RIGHT>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        n6_right_1: n6_right_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N6>, <&kp RIGHT>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        n0_ret_0: n0_ret_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N0>, <&kp RET>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        n0_ret_1: n0_ret_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N0>, <&kp RET>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        n7_pgdn_0: n7_pgdn_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N7>, <&kp PG_DN>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        n7_pgdn_1: n7_pgdn_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N7>, <&kp PG_DN>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        n8_pgup_0: n8_pgup_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N8>, <&kp PG_UP>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        n8_pgup_1: n8_pgup_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N8>, <&kp PG_UP>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        dot_home_0: dot_home_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp HOME>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        dot_home_1: dot_home_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp DOT>, <&kp HOME>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        n9_end_0: n9_end_0 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N9>, <&kp END>;
+            mods = <(MOD_LGUI|MOD_LALT)>;
+            keep-mods = <(MOD_LGUI|MOD_LALT)>;
+        };
+        n9_end_1: n9_end_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp N9>, <&kp END>;
+            mods = <(MOD_LCTL|MOD_LALT)>;
+            keep-mods = <(MOD_LCTL|MOD_LALT)>;
+        };
+        alt_tab: alt_tab {
+            compatible = "zmk,behavior-tri-state";
+            #binding-cells = <0>;
+            bindings = <&kt_on LALT>, <&kp TAB>, <&kt_off LALT>;
+            ignored-key-positions = <2>;
+        };
+        ctl_tab: ctl_tab {
+            compatible = "zmk,behavior-tri-state";
+            #binding-cells = <0>;
+            bindings = <&kt_on LCTL>, <&kp TAB>, <&kt_off LCTL>;
+            ignored-key-positions = <2>;
+        };
+        gui_tab: gui_tab {
+            compatible = "zmk,behavior-tri-state";
+            #binding-cells = <0>;
+            bindings = <&kt_on LGUI>, <&kp TAB>, <&kt_off LGUI>;
+            ignored-key-positions = <2>;
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+        combo_degree {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <1 13>;
+            bindings = <&uc_deg>;
+        };
+        combo_bootloader {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <5 4 7 6>;
+            bindings = <&bootloader>;
+        };
+        combo_reset {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <5 6>;
+            bindings = <&sys_reset>;
+        };
+        combo_LCTL_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 16>;
+            bindings = <&macro_LCTL_Nav_0>;
+            slow-release;
+        };
+        combo_LGUI_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 16>;
+            bindings = <&macro_LGUI_Nav_1>;
+            slow-release;
+        };
+        combo_LGUI_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15>;
+            bindings = <&macro_LGUI_Nav_0>;
+            slow-release;
+        };
+        combo_LCTL_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15>;
+            bindings = <&macro_LCTL_Nav_1>;
+            slow-release;
+        };
+        combo_LALT_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 14>;
+            bindings = <&macro_LALT_Nav_0>;
+            slow-release;
+        };
+        combo_LALT_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 14>;
+            bindings = <&macro_LALT_Nav_1>;
+            slow-release;
+        };
+        combo_LSHFT_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 13>;
+            bindings = <&macro_LSHFT_Nav_0>;
+            slow-release;
+        };
+        combo_LSHFT_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 13>;
+            bindings = <&macro_LSHFT_Nav_1>;
+            slow-release;
+        };
+        combo_LGUI_LCTL_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15 16>;
+            bindings = <&macro_LGUI_LCTL_Nav_0>;
+            slow-release;
+        };
+        combo_LCTL_LGUI_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15 16>;
+            bindings = <&macro_LCTL_LGUI_Nav_1>;
+            slow-release;
+        };
+        combo_LGUI_LALT_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15 14>;
+            bindings = <&macro_LGUI_LALT_Nav_0>;
+            slow-release;
+        };
+        combo_LCTL_LALT_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15 14>;
+            bindings = <&macro_LCTL_LALT_Nav_1>;
+            slow-release;
+        };
+        combo_LGUI_LSHFT_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15 13>;
+            bindings = <&macro_LGUI_LSHFT_Nav_0>;
+            slow-release;
+        };
+        combo_LCTL_LSHFT_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 15 13>;
+            bindings = <&macro_LCTL_LSHFT_Nav_1>;
+            slow-release;
+        };
+        combo_LCTL_LALT_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 16 14>;
+            bindings = <&macro_LCTL_LALT_Nav_0>;
+            slow-release;
+        };
+        combo_LGUI_LALT_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 16 14>;
+            bindings = <&macro_LGUI_LALT_Nav_1>;
+            slow-release;
+        };
+        combo_LCTL_LSHFT_Nav_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 16 13>;
+            bindings = <&macro_LCTL_LSHFT_Nav_0>;
+            slow-release;
+        };
+        combo_LGUI_LSHFT_Nav_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <36 16 13>;
+            bindings = <&macro_LGUI_LSHFT_Nav_1>;
+            slow-release;
+        };
+        combo_LCTL_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 16>;
+            bindings = <&macro_LCTL_Sym_0>;
+            slow-release;
+        };
+        combo_LGUI_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 16>;
+            bindings = <&macro_LGUI_Sym_1>;
+            slow-release;
+        };
+        combo_LGUI_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15>;
+            bindings = <&macro_LGUI_Sym_0>;
+            slow-release;
+        };
+        combo_LCTL_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15>;
+            bindings = <&macro_LCTL_Sym_1>;
+            slow-release;
+        };
+        combo_LALT_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 14>;
+            bindings = <&macro_LALT_Sym_0>;
+            slow-release;
+        };
+        combo_LALT_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 14>;
+            bindings = <&macro_LALT_Sym_1>;
+            slow-release;
+        };
+        combo_LSHFT_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 13>;
+            bindings = <&macro_LSHFT_Sym_0>;
+            slow-release;
+        };
+        combo_LSHFT_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 13>;
+            bindings = <&macro_LSHFT_Sym_1>;
+            slow-release;
+        };
+        combo_LGUI_LCTL_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15 16>;
+            bindings = <&macro_LGUI_LCTL_Sym_0>;
+            slow-release;
+        };
+        combo_LCTL_LGUI_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15 16>;
+            bindings = <&macro_LCTL_LGUI_Sym_1>;
+            slow-release;
+        };
+        combo_LGUI_LALT_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15 14>;
+            bindings = <&macro_LGUI_LALT_Sym_0>;
+            slow-release;
+        };
+        combo_LCTL_LALT_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15 14>;
+            bindings = <&macro_LCTL_LALT_Sym_1>;
+            slow-release;
+        };
+        combo_LGUI_LSHFT_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15 13>;
+            bindings = <&macro_LGUI_LSHFT_Sym_0>;
+            slow-release;
+        };
+        combo_LCTL_LSHFT_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 15 13>;
+            bindings = <&macro_LCTL_LSHFT_Sym_1>;
+            slow-release;
+        };
+        combo_LCTL_LALT_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 16 14>;
+            bindings = <&macro_LCTL_LALT_Sym_0>;
+            slow-release;
+        };
+        combo_LGUI_LALT_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 16 14>;
+            bindings = <&macro_LGUI_LALT_Sym_1>;
+            slow-release;
+        };
+        combo_LCTL_LSHFT_Sym_0 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 16 13>;
+            bindings = <&macro_LCTL_LSHFT_Sym_0>;
+            slow-release;
+        };
+        combo_LGUI_LSHFT_Sym_1 {
+            timeout-ms = <COMBO_TERM>;
+            key-positions = <41 16 13>;
+            bindings = <&macro_LGUI_LSHFT_Sym_1>;
+            slow-release;
+        };
+    };
+
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        tri_layer_Fn_0 {
+            if-layers = <Nav_0 Sym_0>;
+            then-layer = <Fn_0>;
+        };
+        tri_layer_Fn_1 {
+            if-layers = <Nav_1 Sym_1>;
+            then-layer = <Fn_1>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        Graphite_0 {
+            display-name = "Graphite 0";
+            bindings = <
+                &lt FnDirect_0 TAB &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J &lt FnDirect_0 BSPC
+                &kp ESC &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I &kp FSLH
+                &mt LALT GRAVE &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem &mt LALT RET
+                &mo Nav_0 &kp LSHFT &mt LGUI ESC /**/ &mt LCTL RET &thm LCTL SPACE &mo Sym_0
+            >;
+        };
+        Graphite_1 {
+            display-name = "Graphite 1";
+            bindings = <
+                &lt FnDirect_1 TAB &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J &lt FnDirect_1 BSPC
+                &kp ESC &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I &kp FSLH
+                &mt LALT GRAVE &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem &mt LALT RET
+                &mo Nav_1 &kp LSHFT &mt LCTL ESC /**/ &mt LGUI RET &thm LGUI SPACE &mo Sym_1
+            >;
+        };
+        Qwerty_0 {
+            display-name = "Qwerty 0";
+            bindings = <
+                &lt FnDirect_0 TAB &kp Q &kp W &kp E &kp R &kp T /**/ &kp Y &kp U &kp I &kp O &kp P &lt FnDirect_0 BSPC
+                &kp ESC &kp A &kp S &kp D &kp F &kp G /**/ &kp H &kp J &kp K &kp L &kp SEMI &sqt_dqt
+                &mt LALT GRAVE &kp Z &kp X &kp C &kp V &kp B /**/ &kp N &kp M &kp COMMA &kp DOT &kp FSLH &mt LALT RET
+                &mo Nav_0 &kp LSHFT &mt LGUI ESC /**/ &mt LCTL RET &thm LCTL SPACE &mo Sym_0
+            >;
+        };
+        Qwerty_1 {
+            display-name = "Qwerty 1";
+            bindings = <
+                &lt FnDirect_1 TAB &kp Q &kp W &kp E &kp R &kp T /**/ &kp Y &kp U &kp I &kp O &kp P &lt FnDirect_1 BSPC
+                &kp ESC &kp A &kp S &kp D &kp F &kp G /**/ &kp H &kp J &kp K &kp L &kp SEMI &sqt_dqt
+                &mt LALT GRAVE &kp Z &kp X &kp C &kp V &kp B /**/ &kp N &kp M &kp COMMA &kp DOT &kp FSLH &mt LALT RET
+                &mo Nav_1 &kp LSHFT &mt LCTL ESC /**/ &mt LGUI RET &thm LGUI SPACE &mo Sym_1
+            >;
+        };
+        Nav_0 {
+            display-name = "Nav 0";
+            bindings = <
+                &none &alt_tab &kp LS(TAB) &pre_tab &nex_tab &kp PRCNT /**/ &dot_home_0 &n7_pgdn_0 &n8_pgup_0 &n9_end_0 &kp FSLH &none
+                &none &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp STAR /**/ &eql_left_0 &n4_down_0 &n5_up_0 &n6_right_0 &n0_ret_0 &none
+                &none &vi_sav &key_repeat &kp TAB &kp ESC &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        Nav_1 {
+            display-name = "Nav 1";
+            bindings = <
+                &none &gui_tab &kp LS(TAB) &pre_tab &nex_tab &kp PRCNT /**/ &dot_home_1 &n7_pgdn_1 &n8_pgup_1 &n9_end_1 &kp FSLH &none
+                &none &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp STAR /**/ &eql_left_1 &n4_down_1 &n5_up_1 &n6_right_1 &n0_ret_1 &none
+                &none &vi_sav &key_repeat &kp TAB &kp ESC &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        Sym_0 {
+            display-name = "Sym 0";
+            bindings = <
+                &none &kp GRAVE &kp LT &kp LBKT &kp RBKT &kp GT /**/ &kp HOME &kp PG_DN &kp PG_UP &kp END &sk RALT &none
+                &none &hrm_l LSHFT EXCL &hrm_l LALT GB_AT &hrm_l LGUI LPAR &hrm_l LCTL RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET &none
+                &none &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &del_wor &kp BSPC &kp DEL &kp INS &kp GB_BSLH &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        Sym_1 {
+            display-name = "Sym 1";
+            bindings = <
+                &none &kp GRAVE &kp LT &kp LBKT &kp RBKT &kp GT /**/ &kp HOME &kp PG_DN &kp PG_UP &kp END &sk RALT &none
+                &none &hrm_l LSHFT EXCL &hrm_l LALT GB_AT &hrm_l LCTL LPAR &hrm_l LGUI RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET &none
+                &none &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &del_wor &kp BSPC &kp DEL &kp INS &kp GB_BSLH &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        Fn_0 {
+            display-name = "Fn 0";
+            bindings = <
+                &none &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &none
+                &none &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav &none
+                &none &tog sys_0 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        Fn_1 {
+            display-name = "Fn 1";
+            bindings = <
+                &none &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &none
+                &none &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav &none
+                &none &tog sys_1 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        FnDirect_0 {
+            display-name = "FnDirect 0";
+            bindings = <
+                &none &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &none
+                &none &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav &none
+                &none &tog sys_0 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        FnDirect_1 {
+            display-name = "FnDirect 1";
+            bindings = <
+                &none &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &none
+                &none &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav &none
+                &none &tog sys_1 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        sys_0 {
+            display-name = "sys 0";
+            bindings = <
+                &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_CLR /**/ &bt BT_CLR_ALL &none &none &none &tog Graphite_1 &none
+                &none &none &none &kp C_BRI_UP &kp C_BRI_DN &sys_reset /**/ &sys_reset &none &none &none &tog Qwerty_0 &none
+                &none &out OUT_BLE &out OUT_USB &none &none &bootloader /**/ &bootloader &none &none &none &tog Qwerty_1 &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        sys_1 {
+            display-name = "sys 1";
+            bindings = <
+                &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_CLR /**/ &bt BT_CLR_ALL &none &none &none &tog Graphite_1 &none
+                &none &none &none &kp C_BRI_UP &kp C_BRI_DN &sys_reset /**/ &sys_reset &none &none &none &tog Qwerty_0 &none
+                &none &out OUT_BLE &out OUT_USB &none &none &bootloader /**/ &bootloader &none &none &none &tog Qwerty_1 &none
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+    };
+};
