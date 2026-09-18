@@ -20,7 +20,7 @@ include:
     artifact-name: discworld
 
   - board: nice_nano//zmk
-    shield: limoncello_central
+    shield: limoncello_central dongle_display
     artifact-name: limoncello_central
   - board: lemon_wireless
     shield: limoncello_left_central

@@ -152,7 +152,10 @@ limoncello = Keyboard(
         ["LT4", "LT3", "LT2", "LT1", "LT0", "RT0", "RT1", "RT2", "RT3", "RT4"],
         ["LM4", "LM3", "LM2", "LM1", "LM0", "RM0", "RM1", "RM2", "RM3", "RM4"],
         ["LB4", "LB3", "LB2", "LB1", "LB0", "RB0", "RB1", "RB2", "RB3", "RB4"],
-        ["LH4", "LH3", "LH1", "LH0", "LH2", "RH2", "RH0", "RH1", "RH3", "RH4"],
+        ["LH1", "LH4", "LH0", "LH2", "LH3", "RH2", "RH3", "RH4", "RH0", "RH1"],
+    ], # fmt: skip
+)
+
 tbk = Keyboard(
     name="tbk",
     max_cols=6,
@@ -236,28 +239,29 @@ qwerty = CtxLayer("Qwerty")
 nav = CtxLayer("Nav")
 sym = CtxLayer("Sym")
 fn = CtxLayer("Fn")
+fn2 = CtxLayer("FnDirect")
 sys_layer = CtxLayer("sys")
 
 # fmt: off
 thumbs = (
-    [mt(ALT, "TAB"), lt(sys_layer, "GRAVE"), mt(GUI_CTL, "ESC"), mo(nav), SFT],
-    [thm(CTL_GUI, "SPACE"), mo(sym), mt(CTL_GUI, "RET"), lt(sys_layer, "FSLH"), mt(ALT, "BSPC")],
+    [lt(fn2, "TAB"), mt(ALT, "GRAVE"), mt(GUI_CTL, "ESC"), mo(nav), SFT],
+    [thm(CTL_GUI, "SPACE"), mo(sym), mt(CTL_GUI, "RET"), mt(ALT, "DELETE"), lt(fn2, "BSPC")],
 ) 
 
 graphite.init(
     rows=[
-        (["B", "L", "D", "W", "Z"], [sqt_dqt, "F", "O", "U", "J"]),
-        (["N", "R", "T", "S", "G"], ["Y", "H", "A", "E", "I"]),
-        (["Q", "X", "M", "C", "V"], ["K", "P", dot_col, "MINUS", com_sem]),
+        ([lt(fn2, "TAB")  , "B", "L", "D", "W", "Z"], [sqt_dqt, "F", "O"    , "U"    , "J"    , lt(fn2, "BSPC")]),
+        (["ESC"           , "N", "R", "T", "S", "G"], ["Y"    , "H", "A"    , "E"    , "I"    , "FSLH"]),
+        ([mt(ALT, "GRAVE"), "Q", "X", "M", "C", "V"], ["K"    , "P", dot_col, "MINUS", com_sem, mt(ALT, "RET")]),
     ],  
     thumbs=thumbs,
 )
 
 qwerty.init(
     rows=[
-        (["Q", "W", "E", "R", "T"], ["Y", "U", "I", "O", "P"]),
-        (["A", "S", "D", "F", "G"], ["H", "J", "K", "L", "SEMI"]),
-        (["Z", "X", "C", "V", "B"], ["N", "M", "COMMA", "DOT", "FSLH"]),
+        ([lt(fn2, "TAB")  , "Q", "W", "E", "R", "T"], ["Y", "U", "I"    , "O"  , "P"   , lt(fn2, "BSPC")]),
+        (["ESC"           , "A", "S", "D", "F", "G"], ["H", "J", "K"    , "L"  , "SEMI", sqt_dqt]),
+        ([mt(ALT, "GRAVE"), "Z", "X", "C", "V", "B"], ["N", "M", "COMMA", "DOT", "FSLH", mt(ALT, "RET")]),
     ],  
     thumbs=thumbs,
 )
@@ -289,6 +293,9 @@ fn.init(
     condition=[nav, sym],
     transparent_thumbs=True,
 )
+
+# A copy of the fn layer to allow unconditional activation.
+fn2.inherit(fn, condition=None)
 
 sys_layer.init(
     rows=[

@@ -8,6 +8,8 @@ from .keyboard import Keyboard
 from .node import Node
 from .property import Prop
 
+_UNSET = object()
+
 
 class Layer:
   """
@@ -147,29 +149,35 @@ class CtxLayer:
 
   def init(
       self,
-      source: Optional["CtxLayer"] = None,
       rows: Optional[List[Tuple[List[Any], List[Any]]]] = None,
       thumbs: Optional[Tuple[List[Any], List[Any]]] = None,
       condition: Optional[List[Union["CtxLayer", str]]] = None,
       transparent_thumbs: bool = False,
       fill: Key = none,
   ) -> "CtxLayer":
-    if source is not None:
-      self.rows = source.rows
-      self.thumbs = source.thumbs
-      self.condition = source.condition
-      self.transparent_thumbs = source.transparent_thumbs
-      self.fill = source.fill
-    if rows is not None:
-      self.rows = rows
-    if thumbs is not None:
-      self.thumbs = thumbs
-    if condition is not None:
-      self.condition = condition
-    if transparent_thumbs:
-      self.transparent_thumbs = transparent_thumbs
+    self.rows = rows
+    self.thumbs = thumbs
+    self.condition = condition
+    self.transparent_thumbs = transparent_thumbs
     self.fill = fill
     return self
+
+  def inherit(
+      self,
+      source: "CtxLayer",
+      rows: Optional[List[Tuple[List[Any], List[Any]]]] = _UNSET,
+      thumbs: Optional[Tuple[List[Any], List[Any]]] = _UNSET,
+      condition: Optional[List[Union["CtxLayer", str]]] = _UNSET,
+      transparent_thumbs: bool = _UNSET,
+      fill: Key = _UNSET,
+  ) -> "CtxLayer":
+    return self.init(
+        rows=rows if rows is not _UNSET else source.rows,
+        thumbs=thumbs if thumbs is not _UNSET else source.thumbs,
+        condition=condition if condition is not _UNSET else source.condition,
+        transparent_thumbs=transparent_thumbs if transparent_thumbs is not _UNSET else source.transparent_thumbs,
+        fill=fill if fill is not _UNSET else source.fill,
+    )
 
   def get_layer_name(self, ctx_idx: int = 0, total_contexts: int = 1) -> str:
     return f"{self.name}_{ctx_idx}" if total_contexts > 1 else self.name

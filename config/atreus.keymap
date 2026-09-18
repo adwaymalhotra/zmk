@@ -51,8 +51,10 @@
 #define Sym_1 7
 #define Fn_0 8
 #define Fn_1 9
-#define sys_0 10
-#define sys_1 11
+#define FnDirect_0 10
+#define FnDirect_1 11
+#define sys_0 12
+#define sys_1 13
 
 / {
     macros {
@@ -934,7 +936,7 @@
                 &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J
                 &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I
                 &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem
-                &none &mt LALT TAB &lt sys_0 GRAVE &mt LGUI ESC &mo Nav_0 &kp LSHFT /**/ &thm LCTL SPACE &mo Sym_0 &mt LCTL RET &lt sys_0 FSLH &mt LALT BSPC &none
+                &none &lt FnDirect_0 TAB &mt LALT GRAVE &mt LGUI ESC &mo Nav_0 &kp LSHFT /**/ &thm LCTL SPACE &mo Sym_0 &mt LCTL RET &mt LALT DELETE &lt FnDirect_0 BSPC &none
             >;
         };
         Graphite_1 {
@@ -943,7 +945,7 @@
                 &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J
                 &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I
                 &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem
-                &none &mt LALT TAB &lt sys_1 GRAVE &mt LCTL ESC &mo Nav_1 &kp LSHFT /**/ &thm LGUI SPACE &mo Sym_1 &mt LGUI RET &lt sys_1 FSLH &mt LALT BSPC &none
+                &none &lt FnDirect_1 TAB &mt LALT GRAVE &mt LCTL ESC &mo Nav_1 &kp LSHFT /**/ &thm LGUI SPACE &mo Sym_1 &mt LGUI RET &mt LALT DELETE &lt FnDirect_1 BSPC &none
             >;
         };
         Qwerty_0 {
@@ -952,7 +954,7 @@
                 &kp Q &kp W &kp E &kp R &kp T /**/ &kp Y &kp U &kp I &kp O &kp P
                 &kp A &kp S &kp D &kp F &kp G /**/ &kp H &kp J &kp K &kp L &kp SEMI
                 &kp Z &kp X &kp C &kp V &kp B /**/ &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                &none &mt LALT TAB &lt sys_0 GRAVE &mt LGUI ESC &mo Nav_0 &kp LSHFT /**/ &thm LCTL SPACE &mo Sym_0 &mt LCTL RET &lt sys_0 FSLH &mt LALT BSPC &none
+                &none &lt FnDirect_0 TAB &mt LALT GRAVE &mt LGUI ESC &mo Nav_0 &kp LSHFT /**/ &thm LCTL SPACE &mo Sym_0 &mt LCTL RET &mt LALT DELETE &lt FnDirect_0 BSPC &none
             >;
         };
         Qwerty_1 {
@@ -961,7 +963,7 @@
                 &kp Q &kp W &kp E &kp R &kp T /**/ &kp Y &kp U &kp I &kp O &kp P
                 &kp A &kp S &kp D &kp F &kp G /**/ &kp H &kp J &kp K &kp L &kp SEMI
                 &kp Z &kp X &kp C &kp V &kp B /**/ &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                &none &mt LALT TAB &lt sys_1 GRAVE &mt LCTL ESC &mo Nav_1 &kp LSHFT /**/ &thm LGUI SPACE &mo Sym_1 &mt LGUI RET &lt sys_1 FSLH &mt LALT BSPC &none
+                &none &lt FnDirect_1 TAB &mt LALT GRAVE &mt LCTL ESC &mo Nav_1 &kp LSHFT /**/ &thm LGUI SPACE &mo Sym_1 &mt LGUI RET &mt LALT DELETE &lt FnDirect_1 BSPC &none
             >;
         };
         Nav_0 {
@@ -1011,6 +1013,24 @@
         };
         Fn_1 {
             display-name = "Fn 1";
+            bindings = <
+                &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
+                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &tog sys_1 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &trans &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans &trans
+            >;
+        };
+        FnDirect_0 {
+            display-name = "FnDirect 0";
+            bindings = <
+                &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
+                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &tog sys_0 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &trans &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans &trans
+            >;
+        };
+        FnDirect_1 {
+            display-name = "FnDirect 1";
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
                 &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav

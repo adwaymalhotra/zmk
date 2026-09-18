@@ -51,8 +51,10 @@
 #define Sym_1 7
 #define Fn_0 8
 #define Fn_1 9
-#define sys_0 10
-#define sys_1 11
+#define FnDirect_0 10
+#define FnDirect_1 11
+#define sys_0 12
+#define sys_1 13
 
 / {
     macros {
@@ -1011,6 +1013,24 @@
         };
         Fn_1 {
             display-name = "Fn 1";
+            bindings = <
+                &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
+                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &tog sys_1 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        FnDirect_0 {
+            display-name = "FnDirect 0";
+            bindings = <
+                &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
+                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &tog sys_0 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &trans &trans &trans /**/ &trans &trans &trans
+            >;
+        };
+        FnDirect_1 {
+            display-name = "FnDirect 1";
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
                 &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
