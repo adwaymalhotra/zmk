@@ -182,15 +182,20 @@ class CtxLayer:
   def get_layer_name(self, ctx_idx: int = 0, total_contexts: int = 1) -> str:
     return f"{self.name}_{ctx_idx}" if total_contexts > 1 else self.name
 
-  def max_contexts(self) -> int:
+  def max_contexts(self, keyboard: Optional[Keyboard] = None) -> int:
     max_c = 1
     # Inspect rows
     for left, right in self.rows:
       for item in left + right:
         max_c = max(max_c, self._get_item_contexts(item))
     # Inspect thumbs
-    if self.thumbs:
-      left_th, right_th = self.thumbs
+    effective_thumbs = (
+        keyboard.thumbs
+        if (keyboard is not None and keyboard.thumbs is not None)
+        else self.thumbs
+    )
+    if effective_thumbs and not self.transparent_thumbs:
+      left_th, right_th = effective_thumbs
       for item in left_th + right_th:
         max_c = max(max_c, self._get_item_contexts(item))
     return max_c
@@ -227,11 +232,13 @@ class CtxLayer:
       for alias in keyboard.pos_map:
         if alias.startswith("LH") or alias.startswith("RH"):
           key_map[alias] = trans
-    elif self.thumbs:
-      left_th, right_th = self.thumbs
-      thumb_mapping = keyboard.map_thumbs(left_th, right_th)
-      for alias, val in thumb_mapping.items():
-        key_map[alias] = self._resolve_val(val, ctx_idx, layer_indices, total_contexts)
+    else:
+      effective_thumbs = keyboard.thumbs if keyboard.thumbs is not None else self.thumbs
+      if effective_thumbs:
+        left_th, right_th = effective_thumbs
+        thumb_mapping = keyboard.map_thumbs(left_th, right_th)
+        for alias, val in thumb_mapping.items():
+          key_map[alias] = self._resolve_val(val, ctx_idx, layer_indices, total_contexts)
 
     # 3. Fill any unmapped positions with the specified fill
     for alias in keyboard.pos_map:

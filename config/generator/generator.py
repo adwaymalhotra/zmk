@@ -116,7 +116,7 @@ class KeymapGenerator:
     # 1. Determine total contexts
     total_contexts = 1
     for l in ctx.layers:
-      total_contexts = max(total_contexts, l.max_contexts())
+      total_contexts = max(total_contexts, l.max_contexts(keyboard))
     for n in ctx.nodes:
       if hasattr(n, "max_contexts") and callable(getattr(n, "max_contexts")):
         total_contexts = max(total_contexts, n.max_contexts())

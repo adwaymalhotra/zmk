@@ -144,6 +144,21 @@ gui_tab = TriState(
 )
 win_switch = CtxKey([alt_tab, gui_tab])
 
+# Layers
+graphite = CtxLayer("Graphite")
+qwerty = CtxLayer("Qwerty")
+nav = CtxLayer("Nav")
+sym = CtxLayer("Sym")
+fn = CtxLayer("Fn")
+fn2 = CtxLayer("FnDirect")
+sys_layer = CtxLayer("sys")
+
+# Thumb Configurations
+thumbs = (
+    [lt(fn2, "TAB"), mt(ALT, "GRAVE"), mt(GUI_CTL, "ESC"), mo(nav), SFT],
+    [thm(CTL_GUI, "SPACE"), mo(sym), mt(CTL_GUI, "RET"), mt(ALT, "DELETE"), lt(fn2, "BSPC")],
+)
+
 # Keyboards
 limoncello = Keyboard(
     name="limoncello",
@@ -152,13 +167,18 @@ limoncello = Keyboard(
         ["LT4", "LT3", "LT2", "LT1", "LT0", "RT0", "RT1", "RT2", "RT3", "RT4"],
         ["LM4", "LM3", "LM2", "LM1", "LM0", "RM0", "RM1", "RM2", "RM3", "RM4"],
         ["LB4", "LB3", "LB2", "LB1", "LB0", "RB0", "RB1", "RB2", "RB3", "RB4"],
-        ["LH1", "LH4", "LH0", "LH2", "LH3", "RH2", "RH3", "RH4", "RH0", "RH1"],
-    ], # fmt: skip
+        ["LH0", "LH4", "LH1", "LH3", "LH2", "RH4", "RH0", "RH2", "RH3", "RH1"],
+    ],  # fmt: skip
+    thumbs=(
+        [lt(fn2, "GRAVE"), mt(ALT, "TAB"), mt(GUI_CTL, "ESC"), mo(nav), SFT],
+        ["SPACE", mo(sym), mt(CTL_GUI, "RET"), mt(ALT, "BSPC"), lt(fn2, "DELETE")],
+    ),
 )
 
 tbk = Keyboard(
     name="tbk",
     max_cols=6,
+    thumbs=thumbs,
     layout=[
         ["LT5", "LT4", "LT3", "LT2", "LT1", "LT0", "RT0", "RT1", "RT2", "RT3", "RT4", "RT5"],
         ["LM5", "LM4", "LM3", "LM2", "LM1", "LM0", "RM0", "RM1", "RM2", "RM3", "RM4", "RM5"],
@@ -170,6 +190,7 @@ tbk = Keyboard(
 totem = Keyboard(
     name="totem",
     max_cols=6,
+    thumbs=thumbs,
     layout=[
         [       "LT4", "LT3", "LT2", "LT1",      "LT0", "RT0", "RT1", "RT2", "RT3", "RT4"       ],
         [       "LM4", "LM3", "LM2", "LM1",      "LM0", "RM0", "RM1", "RM2", "RM3", "RM4"       ],
@@ -181,6 +202,7 @@ totem = Keyboard(
 cygnus = Keyboard(
     name="cygnus",
     max_cols=5,
+    thumbs=thumbs,
     layout=[
         ["LT4", "LT3", "LT2", "LT1", "LT0",        "RT0", "RT1", "RT2", "RT3", "RT4"],
         ["LM4", "LM3", "LM2", "LM1", "LM0",        "RM0", "RM1", "RM2", "RM3", "RM4"],
@@ -192,6 +214,7 @@ cygnus = Keyboard(
 discworld = Keyboard(
     name="discworld",
     max_cols=5,
+    thumbs=thumbs,
     layout=[
         ["LT4", "LT3", "LT2", "LT1", "LT0",      "RT0", "RT1", "RT2", "RT3", "RT4"],
         ["LM4", "LM3", "LM2", "LM1", "LM0",      "RM0", "RM1", "RM2", "RM3", "RM4"],
@@ -203,6 +226,7 @@ discworld = Keyboard(
 endgame = Keyboard(
     name="endgame",
     max_cols=5,
+    thumbs=thumbs,
     layout=[
         ["LT4", "LT3", "LT2", "LT1", "LT0", "RT0", "RT1", "RT2", "RT3", "RT4"],
         ["LM4", "LM3", "LM2", "LM1", "LM0", "RM0", "RM1", "RM2", "RM3", "RM4"],
@@ -214,6 +238,7 @@ endgame = Keyboard(
 atreus = Keyboard(
     name="atreus",
     max_cols=5,
+    thumbs=thumbs,
     layout=[
         ["LT4", "LT3", "LT2", "LT1", "LT0",               "RT0", "RT1", "RT2", "RT3", "RT4"],
         ["LM4", "LM3", "LM2", "LM1", "LM0",               "RM0", "RM1", "RM2", "RM3", "RM4"],
@@ -225,6 +250,7 @@ atreus = Keyboard(
 pica40 = Keyboard(
     name="pica40",
     max_cols=5,
+    thumbs=thumbs,
     layout=[
         [       "LT4", "LT3", "LT2", "LT1", "LT0",       "RT0", "RT1", "RT2", "RT3", "RT4"       ],
         ["LM5", "LM4", "LM3", "LM2", "LM1", "LM0",       "RM0", "RM1", "RM2", "RM3", "RM4", "RM5"],
@@ -233,28 +259,13 @@ pica40 = Keyboard(
     ], # fmt: skip
 )
 
-# Layers
-graphite = CtxLayer("Graphite")
-qwerty = CtxLayer("Qwerty")
-nav = CtxLayer("Nav")
-sym = CtxLayer("Sym")
-fn = CtxLayer("Fn")
-fn2 = CtxLayer("FnDirect")
-sys_layer = CtxLayer("sys")
-
 # fmt: off
-thumbs = (
-    [lt(fn2, "TAB"), mt(ALT, "GRAVE"), mt(GUI_CTL, "ESC"), mo(nav), SFT],
-    [thm(CTL_GUI, "SPACE"), mo(sym), mt(CTL_GUI, "RET"), mt(ALT, "DELETE"), lt(fn2, "BSPC")],
-) 
-
 graphite.init(
     rows=[
         ([lt(fn2, "TAB")  , "B", "L", "D", "W", "Z"], [sqt_dqt, "F", "O"    , "U"    , "J"    , lt(fn2, "BSPC")]),
         (["ESC"           , "N", "R", "T", "S", "G"], ["Y"    , "H", "A"    , "E"    , "I"    , "FSLH"]),
         ([mt(ALT, "GRAVE"), "Q", "X", "M", "C", "V"], ["K"    , "P", dot_col, "MINUS", com_sem, mt(ALT, "RET")]),
     ],  
-    thumbs=thumbs,
 )
 
 qwerty.init(
@@ -263,7 +274,6 @@ qwerty.init(
         (["ESC"           , "A", "S", "D", "F", "G"], ["H", "J", "K"    , "L"  , "SEMI", sqt_dqt]),
         ([mt(ALT, "GRAVE"), "Z", "X", "C", "V", "B"], ["N", "M", "COMMA", "DOT", "FSLH", mt(ALT, "RET")]),
     ],  
-    thumbs=thumbs,
 )
 
 nav.init(

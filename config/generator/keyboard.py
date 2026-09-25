@@ -17,11 +17,13 @@ class Keyboard:
       name: str,
       max_cols: int,
       layout: List[List[str]],
+      thumbs: Optional[Tuple[List[Any], List[Any]]] = None,
       register: bool = True,
   ):
     self.name = name
     self.max_cols = max_cols
     self.layout = layout
+    self.thumbs = thumbs
     self.pos_map = self._build_pos_map()
     if register and self not in Keyboard._registry:
       Keyboard._registry.append(self)

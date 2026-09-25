@@ -15,7 +15,6 @@ from generator import (
     HoldTap, Macro, ModMorph, NumMorph, TriState, KeyToggle, Combo, ModLayerCombo,
     KeymapGenerator, KeymapContext,
     kp, mo, lt, mt, sk, tog, kt_on, kt_off, thm, thl,
-    SFT, ALT, CTL, GUI, SL, CL, AL, ML, SR, CR, AR, MR, SYL, SYR,
 ) # fmt: skip
 
 
@@ -210,6 +209,45 @@ class TestCtxLayer(unittest.TestCase):
     l1 = layer.resolve(kb, ctx_idx=1, total_contexts=2)
     self.assertEqual(l1.name, "Nav_1")
     self.assertEqual(l1.key_map["LH0"].code, "&thm LGUI SPACE")
+
+  def test_keyboard_thumbs(self):
+    ctl_cmd = CtxKey(["LCTRL", "LGUI"])
+    thumbs_small = ([mo("Nav")], [thm(ctl_cmd, "SPACE")])
+    thumbs_large = (["TAB", mo("Nav")], [thm(ctl_cmd, "SPACE"), "BSPC"])
+
+    kb_small = Keyboard(
+        name="small",
+        max_cols=2,
+        thumbs=thumbs_small,
+        layout=[
+            ["LT0", "RT0"],
+            ["LH0", "RH0"],
+        ],
+        register=False,
+    )
+    kb_large = Keyboard(
+        name="large",
+        max_cols=2,
+        thumbs=thumbs_large,
+        layout=[
+            ["LT0", "RT0"],
+            ["LH1", "LH0", "RH0", "RH1"],
+        ],
+        register=False,
+    )
+    base = CtxLayer("Base", rows=[(["A"], ["B"])], register=False)
+    self.assertEqual(base.max_contexts(kb_small), 2)
+    self.assertEqual(base.max_contexts(kb_large), 2)
+
+    resolved_small = base.resolve(kb_small, ctx_idx=0, total_contexts=2)
+    self.assertEqual(resolved_small.key_map["LH0"].code, "&mo Nav")
+    self.assertEqual(resolved_small.key_map["RH0"].code, "&thm LCTRL SPACE")
+
+    resolved_large = base.resolve(kb_large, ctx_idx=1, total_contexts=2)
+    self.assertEqual(resolved_large.key_map["LH0"].code, "&mo Nav")
+    self.assertEqual(resolved_large.key_map["LH1"].code, "&kp TAB")
+    self.assertEqual(resolved_large.key_map["RH0"].code, "&thm LGUI SPACE")
+    self.assertEqual(resolved_large.key_map["RH1"].code, "&kp BSPC")
 
 
 class TestEndToEndGenerator(unittest.TestCase):
