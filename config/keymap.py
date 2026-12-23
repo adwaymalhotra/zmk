@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from generator import *
+bt = bt_sel
 
 # Standard modifier strings
 ALT = "LALT"
@@ -151,7 +152,7 @@ nav = CtxLayer("Nav")
 sym = CtxLayer("Sym")
 fn = CtxLayer("Fn")
 fn2 = CtxLayer("FnDirect")
-sys_layer = CtxLayer("sys")
+sys = CtxLayer("sys")
 
 # Thumb Configurations
 thumbs = (
@@ -170,8 +171,8 @@ limoncello = Keyboard(
         ["LH0", "LH4", "LH1", "LH3", "LH2", "RH4", "RH0", "RH2", "RH3", "RH1"],
     ],  # fmt: skip
     thumbs=(
-        [lt(fn2, "GRAVE"), mt(ALT, "TAB"), mt(GUI_CTL, "ESC"), mo(nav), SFT],
-        ["SPACE", mo(sym), mt(CTL_GUI, "RET"), mt(ALT, "BSPC"), lt(fn2, "DELETE")],
+        [lt(sys, "GRAVE"), mt(GUI_CTL, "TAB"), mt(CTL_GUI, "ESC"), mo(nav), SFT],
+        ["SPACE", mo(sym), mt(CTL_GUI, "RET"), mt(ALT, "BSPC"), lt(fn2, "FSLH")],
     ),
 )
 
@@ -296,9 +297,9 @@ sym.init(
 
 fn.init(
     rows=[
-        (["F1",           "F2",    "F3",        "F4",        "F5"],  ["F6",   "F7",       "F8",       "F9",     "F10"]),
-        ([sk(SFT),        sk(ALT), sk(GUI_CTL), sk(CTL_GUI), "F11"], ["F12",  "C_VOL_DN", "C_VOL_UP", "C_MUTE", vi_sav]),
-        ([tog(sys_layer), none,    none,        none,        none],  ["CAPS", "C_BRI_DN", "C_BRI_UP", none,     "PSCRN"]),
+        (["F1",    "F2",    "F3",        "F4",        "F5"],  ["F6",   "F7",       "F8",       "F9",     "F10"]),
+        ([sk(SFT), sk(ALT), sk(GUI_CTL), sk(CTL_GUI), "F11"], ["F12",  "C_VOL_DN", "C_VOL_UP", "C_MUTE", vi_sav]),
+        ([none,    mo(sys), none,        none,        none],  ["CAPS", "C_BRI_DN", "C_BRI_UP", mo(sys),  "PSCRN"]),
     ],  
     condition=[nav, sym],
     transparent_thumbs=True,
@@ -307,11 +308,11 @@ fn.init(
 # A copy of the fn layer to allow unconditional activation.
 fn2.inherit(fn, condition=None)
 
-sys_layer.init(
+sys.init(
     rows=[
-        ([bt_sel(0),  bt_sel(1),  bt_sel(2),  bt_sel(3),  bt_clr()],   [bt_clr_all(), none, none, none, tog("Graphite_1")]),
-        ([none,       none,       "C_BRI_UP", "C_BRI_DN", sys_reset],  [sys_reset,    none, none, none, tog("Qwerty_0")]),
-        ([out("BLE"), out("USB"), none,       none,       bootloader], [bootloader,   none, none, none, tog("Qwerty_1")]),
+        ([bt(0),      bt(1),      bt(2), bt(3), bt_clr()],   [bt_clr_all(), none, none, none, tog("Graphite_1")]),
+        ([out("BLE"), out("USB"), none,  none,  sys_reset],  [sys_reset,    none, none, none, tog("Qwerty_0")]),
+        ([none ,      none,       none,  none,  bootloader], [bootloader,   none, none, none, tog("Qwerty_1")]),
     ],
     transparent_thumbs=True,
 )

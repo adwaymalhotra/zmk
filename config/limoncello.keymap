@@ -936,7 +936,7 @@
                 &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J
                 &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I
                 &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem
-                &kp LSHFT &lt FnDirect_0 GRAVE &mo Nav_0 &mt LALT TAB &mt LGUI ESC /**/ &lt FnDirect_0 DELETE &kp SPACE &mt LCTL RET &mt LALT BSPC &mo Sym_0
+                &kp LSHFT &lt sys_0 GRAVE &mo Nav_0 &mt LGUI TAB &mt LCTL ESC /**/ &lt FnDirect_0 FSLH &kp SPACE &mt LCTL RET &mt LALT BSPC &mo Sym_0
             >;
         };
         Graphite_1 {
@@ -945,7 +945,7 @@
                 &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J
                 &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I
                 &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem
-                &kp LSHFT &lt FnDirect_1 GRAVE &mo Nav_1 &mt LALT TAB &mt LCTL ESC /**/ &lt FnDirect_1 DELETE &kp SPACE &mt LGUI RET &mt LALT BSPC &mo Sym_1
+                &kp LSHFT &lt sys_1 GRAVE &mo Nav_1 &mt LCTL TAB &mt LGUI ESC /**/ &lt FnDirect_1 FSLH &kp SPACE &mt LGUI RET &mt LALT BSPC &mo Sym_1
             >;
         };
         Qwerty_0 {
@@ -954,7 +954,7 @@
                 &kp Q &kp W &kp E &kp R &kp T /**/ &kp Y &kp U &kp I &kp O &kp P
                 &kp A &kp S &kp D &kp F &kp G /**/ &kp H &kp J &kp K &kp L &kp SEMI
                 &kp Z &kp X &kp C &kp V &kp B /**/ &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                &kp LSHFT &lt FnDirect_0 GRAVE &mo Nav_0 &mt LALT TAB &mt LGUI ESC /**/ &lt FnDirect_0 DELETE &kp SPACE &mt LCTL RET &mt LALT BSPC &mo Sym_0
+                &kp LSHFT &lt sys_0 GRAVE &mo Nav_0 &mt LGUI TAB &mt LCTL ESC /**/ &lt FnDirect_0 FSLH &kp SPACE &mt LCTL RET &mt LALT BSPC &mo Sym_0
             >;
         };
         Qwerty_1 {
@@ -963,15 +963,15 @@
                 &kp Q &kp W &kp E &kp R &kp T /**/ &kp Y &kp U &kp I &kp O &kp P
                 &kp A &kp S &kp D &kp F &kp G /**/ &kp H &kp J &kp K &kp L &kp SEMI
                 &kp Z &kp X &kp C &kp V &kp B /**/ &kp N &kp M &kp COMMA &kp DOT &kp FSLH
-                &kp LSHFT &lt FnDirect_1 GRAVE &mo Nav_1 &mt LALT TAB &mt LCTL ESC /**/ &lt FnDirect_1 DELETE &kp SPACE &mt LGUI RET &mt LALT BSPC &mo Sym_1
+                &kp LSHFT &lt sys_1 GRAVE &mo Nav_1 &mt LCTL TAB &mt LGUI ESC /**/ &lt FnDirect_1 FSLH &kp SPACE &mt LGUI RET &mt LALT BSPC &mo Sym_1
             >;
         };
         Nav_0 {
             display-name = "Nav 0";
             bindings = <
                 &alt_tab &kp LS(TAB) &pre_tab &nex_tab &kp PRCNT /**/ &dot_home_0 &n7_pgdn_0 &n8_pgup_0 &n9_end_0 &kp FSLH
-                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp STAR /**/ &eql_left_0 &n4_down_0 &n5_up_0 &n6_right_0 &n0_ret_0
-                &vi_sav &key_repeat &kp TAB &kp ESC &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
+                &none &none &none &none &kp STAR /**/ &eql_left_0 &n4_down_0 &n5_up_0 &n6_right_0 &n0_ret_0
+                &vi_sav &key_repeat &kp PSCRN &none &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
@@ -979,8 +979,8 @@
             display-name = "Nav 1";
             bindings = <
                 &gui_tab &kp LS(TAB) &pre_tab &nex_tab &kp PRCNT /**/ &dot_home_1 &n7_pgdn_1 &n8_pgup_1 &n9_end_1 &kp FSLH
-                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp STAR /**/ &eql_left_1 &n4_down_1 &n5_up_1 &n6_right_1 &n0_ret_1
-                &vi_sav &key_repeat &kp TAB &kp ESC &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
+                &none &none &none &none &kp STAR /**/ &eql_left_1 &n4_down_1 &n5_up_1 &n6_right_1 &n0_ret_1
+                &vi_sav &key_repeat &kp PSCRN &none &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
@@ -988,7 +988,7 @@
             display-name = "Sym 0";
             bindings = <
                 &kp GRAVE &kp LT &kp LBKT &kp RBKT &kp GT /**/ &kp HOME &kp PG_DN &kp PG_UP &kp END &sk RALT
-                &hrm_l LSHFT EXCL &hrm_l LALT GB_AT &hrm_l LGUI LPAR &hrm_l LCTL RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
+                &kp EXCL &kp GB_AT &kp LPAR &kp RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
                 &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &del_wor &kp BSPC &kp DEL &kp INS &kp GB_BSLH
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
@@ -997,7 +997,7 @@
             display-name = "Sym 1";
             bindings = <
                 &kp GRAVE &kp LT &kp LBKT &kp RBKT &kp GT /**/ &kp HOME &kp PG_DN &kp PG_UP &kp END &sk RALT
-                &hrm_l LSHFT EXCL &hrm_l LALT GB_AT &hrm_l LCTL LPAR &hrm_l LGUI RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
+                &kp EXCL &kp GB_AT &kp LPAR &kp RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
                 &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &del_wor &kp BSPC &kp DEL &kp INS &kp GB_BSLH
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
@@ -1007,7 +1007,7 @@
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
                 &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
-                &tog sys_0 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &none &mo sys_0 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_0 &kp PSCRN
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
@@ -1016,7 +1016,7 @@
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
                 &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
-                &tog sys_1 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &none &mo sys_1 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_1 &kp PSCRN
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
@@ -1025,7 +1025,7 @@
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
                 &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
-                &tog sys_0 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &none &mo sys_0 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_0 &kp PSCRN
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
@@ -1034,7 +1034,7 @@
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
                 &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
-                &tog sys_1 &none &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &none &kp PSCRN
+                &none &mo sys_1 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_1 &kp PSCRN
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
@@ -1042,8 +1042,8 @@
             display-name = "sys 0";
             bindings = <
                 &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_CLR /**/ &bt BT_CLR_ALL &none &none &none &tog Graphite_1
-                &none &none &kp C_BRI_UP &kp C_BRI_DN &sys_reset /**/ &sys_reset &none &none &none &tog Qwerty_0
-                &out OUT_BLE &out OUT_USB &none &none &bootloader /**/ &bootloader &none &none &none &tog Qwerty_1
+                &out OUT_BLE &out OUT_USB &none &none &sys_reset /**/ &sys_reset &none &none &none &tog Qwerty_0
+                &none &none &none &none &bootloader /**/ &bootloader &none &none &none &tog Qwerty_1
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
@@ -1051,8 +1051,8 @@
             display-name = "sys 1";
             bindings = <
                 &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_CLR /**/ &bt BT_CLR_ALL &none &none &none &tog Graphite_1
-                &none &none &kp C_BRI_UP &kp C_BRI_DN &sys_reset /**/ &sys_reset &none &none &none &tog Qwerty_0
-                &out OUT_BLE &out OUT_USB &none &none &bootloader /**/ &bootloader &none &none &none &tog Qwerty_1
+                &out OUT_BLE &out OUT_USB &none &none &sys_reset /**/ &sys_reset &none &none &none &tog Qwerty_0
+                &none &none &none &none &bootloader /**/ &bootloader &none &none &none &tog Qwerty_1
                 &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans
             >;
         };
