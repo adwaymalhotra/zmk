@@ -144,11 +144,6 @@
             #binding-cells = <0>;
             bindings = <&kp LC(U)>;
         };
-        del_wor: del_wor {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp LC(BSPC)>;
-        };
         macro_LCTL_Nav_0: macro_LCTL_Nav_0 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -516,10 +511,16 @@
             bindings = <&kp COMMA>, <&kp SEMICOLON>;
             mods = <(MOD_LSFT)>;
         };
-        sqt_dqt: sqt_dqt {
+        sqt_dqt_0: sqt_dqt_0 {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp SQT>, <&kp GB_DQT>;
+            mods = <(MOD_LSFT)>;
+        };
+        sqt_dqt_1: sqt_dqt_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp SQT>, <&kp DQT>;
             mods = <(MOD_LSFT)>;
         };
         lpar_lt: lpar_lt {
@@ -933,7 +934,7 @@
         Graphite_0 {
             display-name = "Graphite 0";
             bindings = <
-                &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J
+                &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt_0 &kp F &kp O &kp U &kp J
                 &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I
                 &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem
                 &mt LGUI ESC &mo Nav_0 &kp LSHFT /**/ &thm LCTL SPACE &mo Sym_0 &mt LCTL RET
@@ -942,7 +943,7 @@
         Graphite_1 {
             display-name = "Graphite 1";
             bindings = <
-                &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt &kp F &kp O &kp U &kp J
+                &kp B &kp L &kp D &kp W &kp Z /**/ &sqt_dqt_1 &kp F &kp O &kp U &kp J
                 &kp N &kp R &kp T &kp S &kp G /**/ &kp Y &kp H &kp A &kp E &kp I
                 &kp Q &kp X &kp M &kp C &kp V /**/ &kp K &kp P &dot_col &kp MINUS &com_sem
                 &mt LCTL ESC &mo Nav_1 &kp LSHFT /**/ &thm LGUI SPACE &mo Sym_1 &mt LGUI RET
@@ -970,8 +971,8 @@
             display-name = "Nav 0";
             bindings = <
                 &alt_tab &kp LS(TAB) &pre_tab &nex_tab &kp PRCNT /**/ &dot_home_0 &n7_pgdn_0 &n8_pgup_0 &n9_end_0 &kp FSLH
-                &none &none &none &none &kp STAR /**/ &eql_left_0 &n4_down_0 &n5_up_0 &n6_right_0 &n0_ret_0
-                &vi_sav &key_repeat &kp PSCRN &none &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
+                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp STAR /**/ &eql_left_0 &n4_down_0 &n5_up_0 &n6_right_0 &n0_ret_0
+                &vi_sav &key_repeat &kp TAB &kp ESC &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
                 &trans &trans &trans /**/ &trans &trans &trans
             >;
         };
@@ -979,8 +980,8 @@
             display-name = "Nav 1";
             bindings = <
                 &gui_tab &kp LS(TAB) &pre_tab &nex_tab &kp PRCNT /**/ &dot_home_1 &n7_pgdn_1 &n8_pgup_1 &n9_end_1 &kp FSLH
-                &none &none &none &none &kp STAR /**/ &eql_left_1 &n4_down_1 &n5_up_1 &n6_right_1 &n0_ret_1
-                &vi_sav &key_repeat &kp PSCRN &none &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
+                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp STAR /**/ &eql_left_1 &n4_down_1 &n5_up_1 &n6_right_1 &n0_ret_1
+                &vi_sav &key_repeat &kp TAB &kp ESC &kp QMARK /**/ &kp MINUS &kp N1 &kp N2 &kp N3 &kp PLUS
                 &trans &trans &trans /**/ &trans &trans &trans
             >;
         };
@@ -988,8 +989,8 @@
             display-name = "Sym 0";
             bindings = <
                 &kp GRAVE &kp LT &kp LBKT &kp RBKT &kp GT /**/ &kp HOME &kp PG_DN &kp PG_UP &kp END &sk RALT
-                &kp EXCL &kp GB_AT &kp LPAR &kp RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
-                &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &del_wor &kp BSPC &kp DEL &kp INS &kp GB_BSLH
+                &hrm_l LSHFT EXCL &hrm_l LALT GB_AT &hrm_l LGUI LPAR &hrm_l LCTL RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
+                &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &kp LC(BSPC) &kp BSPC &kp DEL &kp INS &kp GB_BSLH
                 &trans &trans &trans /**/ &trans &trans &trans
             >;
         };
@@ -997,8 +998,8 @@
             display-name = "Sym 1";
             bindings = <
                 &kp GRAVE &kp LT &kp LBKT &kp RBKT &kp GT /**/ &kp HOME &kp PG_DN &kp PG_UP &kp END &sk RALT
-                &kp EXCL &kp GB_AT &kp LPAR &kp RPAR &kp GB_HASH /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
-                &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &del_wor &kp BSPC &kp DEL &kp INS &kp GB_BSLH
+                &hrm_l LSHFT EXCL &hrm_l LALT AT &hrm_l LCTL LPAR &hrm_l LGUI RPAR &kp RA(N3) /**/ &kp LEFT &kp DOWN &kp UP &kp RIGHT &kp RET
+                &kp AMPS &kp DLLR &kp LBRC &kp RBRC &kp CARET /**/ &kp LA(BSPC) &kp BSPC &kp DEL &kp INS &kp BSLH
                 &trans &trans &trans /**/ &trans &trans &trans
             >;
         };

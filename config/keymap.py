@@ -97,7 +97,13 @@ copy = Macro("copy", [C("C")])
 paste = Macro("paste", [C("V")])
 half_dn = Macro("half_dn", [C("D")])
 half_up = Macro("half_up", [C("U")])
-del_wor = Macro("del_wor", [C("BSPC")])
+
+# Layout Dependent keys
+hash = CtxKey(["GB_HASH", "RA(N3)"])
+dqt = CtxKey(["GB_DQT", "DQT"])
+at = CtxKey(["GB_AT", "AT"])
+bslh = CtxKey(["GB_BSLH", "BSLH"])
+del_wor = CtxKey([C("BSPC"), A("BSPC")])
 
 # Mod Morphs
 bsdel = ModMorph("bsdel", "BACKSPACE", "DELETE", mods=[ALT, GUI_CTL, SFT])
@@ -106,7 +112,7 @@ amps_eur = ModMorph("amps_eur", "AMPS", uc_eur, mods=["LSFT", "RSFT"])
 star_rup = ModMorph("star_rup", "STAR", uc_rup, mods=["LSFT", "RSFT"])
 dot_col = ModMorph("dot_col", "DOT", "COLON", mods=[SFT])
 com_sem = ModMorph("com_sem", "COMMA", "SEMICOLON", mods=[SFT])
-sqt_dqt = ModMorph("sqt_dqt", "SQT", "GB_DQT", mods=[SFT])
+sqt_dqt = ModMorph("sqt_dqt", "SQT", dqt, mods=[SFT])
 lpar_lt = ModMorph("lpar_lt", "LPAR", "LT", mods=[SFT])
 rpar_gt = ModMorph("rpar_gt", "RPAR", "GT", mods=[SFT])
 
@@ -288,9 +294,9 @@ nav.init(
 
 sym.init(
     rows=[
-        (["GRAVE",    "LT",        "LBKT",     "RBKT",     "GT"],      ["HOME",  "PG_DN", "PG_UP", "END",   sk("RALT")]),
-        ([SL("EXCL"), AL("GB_AT"), ML("LPAR"), CL("RPAR"), "GB_HASH"], ["LEFT",  "DOWN",  "UP",    "RIGHT", "RET"]),
-        (["AMPS",     "DLLR",      "LBRC",     "RBRC",     "CARET"],   [del_wor, "BSPC",  "DEL",   "INS",   "GB_BSLH"]),
+        (["GRAVE",    "LT",   "LBKT",     "RBKT",     "GT"],    ["HOME",  "PG_DN", "PG_UP", "END",   sk("RALT")]),
+        ([SL("EXCL"), AL(at), ML("LPAR"), CL("RPAR"), hash],    ["LEFT",  "DOWN",  "UP",    "RIGHT", "RET"]),
+        (["AMPS",     "DLLR", "LBRC",     "RBRC",     "CARET"], [del_wor, "BSPC",  "DEL",   "INS",   bslh]),
     ],  
     transparent_thumbs=True,
 )
