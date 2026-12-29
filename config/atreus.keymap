@@ -702,216 +702,252 @@
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 13>;
             bindings = <&macro_LCTL_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LGUI_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 13>;
             bindings = <&macro_LGUI_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12>;
             bindings = <&macro_LGUI_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12>;
             bindings = <&macro_LCTL_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LALT_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 11>;
             bindings = <&macro_LALT_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LALT_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 11>;
             bindings = <&macro_LALT_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LSHFT_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 10>;
             bindings = <&macro_LSHFT_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LSHFT_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 10>;
             bindings = <&macro_LSHFT_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_LCTL_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12 13>;
             bindings = <&macro_LGUI_LCTL_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_LGUI_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12 13>;
             bindings = <&macro_LCTL_LGUI_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_LALT_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12 11>;
             bindings = <&macro_LGUI_LALT_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_LALT_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12 11>;
             bindings = <&macro_LCTL_LALT_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_LSHFT_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12 10>;
             bindings = <&macro_LGUI_LSHFT_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_LSHFT_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 12 10>;
             bindings = <&macro_LCTL_LSHFT_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LCTL_LALT_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 13 11>;
             bindings = <&macro_LCTL_LALT_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LGUI_LALT_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 13 11>;
             bindings = <&macro_LGUI_LALT_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LCTL_LSHFT_Nav_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 13 10>;
             bindings = <&macro_LCTL_LSHFT_Nav_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LGUI_LSHFT_Nav_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <34 13 10>;
             bindings = <&macro_LGUI_LSHFT_Nav_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LCTL_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 13>;
             bindings = <&macro_LCTL_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LGUI_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 13>;
             bindings = <&macro_LGUI_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12>;
             bindings = <&macro_LGUI_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12>;
             bindings = <&macro_LCTL_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LALT_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 11>;
             bindings = <&macro_LALT_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LALT_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 11>;
             bindings = <&macro_LALT_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LSHFT_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 10>;
             bindings = <&macro_LSHFT_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LSHFT_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 10>;
             bindings = <&macro_LSHFT_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_LCTL_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12 13>;
             bindings = <&macro_LGUI_LCTL_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_LGUI_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12 13>;
             bindings = <&macro_LCTL_LGUI_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_LALT_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12 11>;
             bindings = <&macro_LGUI_LALT_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_LALT_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12 11>;
             bindings = <&macro_LCTL_LALT_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LGUI_LSHFT_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12 10>;
             bindings = <&macro_LGUI_LSHFT_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LCTL_LSHFT_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 12 10>;
             bindings = <&macro_LCTL_LSHFT_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LCTL_LALT_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 13 11>;
             bindings = <&macro_LCTL_LALT_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LGUI_LALT_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 13 11>;
             bindings = <&macro_LGUI_LALT_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
         combo_LCTL_LSHFT_Sym_0 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 13 10>;
             bindings = <&macro_LCTL_LSHFT_Sym_0>;
+            layers = <Graphite_0 Qwerty_0>;
             slow-release;
         };
         combo_LGUI_LSHFT_Sym_1 {
             timeout-ms = <COMBO_TERM>;
             key-positions = <37 13 10>;
             bindings = <&macro_LGUI_LSHFT_Sym_1>;
+            layers = <Graphite_1 Qwerty_1>;
             slow-release;
         };
     };
@@ -1007,7 +1043,7 @@
             display-name = "Fn 0";
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
-                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &kp C_PP
                 &none &mo sys_0 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_0 &kp PSCRN
                 &trans &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans &trans
             >;
@@ -1016,7 +1052,7 @@
             display-name = "Fn 1";
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
-                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &kp C_PP
                 &none &mo sys_1 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_1 &kp PSCRN
                 &trans &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans &trans
             >;
@@ -1025,7 +1061,7 @@
             display-name = "FnDirect 0";
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
-                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &sk LSHFT &sk LALT &sk LGUI &sk LCTL &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &kp C_PP
                 &none &mo sys_0 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_0 &kp PSCRN
                 &trans &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans &trans
             >;
@@ -1034,7 +1070,7 @@
             display-name = "FnDirect 1";
             bindings = <
                 &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 /**/ &kp F6 &kp F7 &kp F8 &kp F9 &kp F10
-                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &vi_sav
+                &sk LSHFT &sk LALT &sk LCTL &sk LGUI &kp F11 /**/ &kp F12 &kp C_VOL_DN &kp C_VOL_UP &kp C_MUTE &kp C_PP
                 &none &mo sys_1 &none &none &none /**/ &kp CAPS &kp C_BRI_DN &kp C_BRI_UP &mo sys_1 &kp PSCRN
                 &trans &trans &trans &trans &trans &trans /**/ &trans &trans &trans &trans &trans &trans
             >;

@@ -177,8 +177,8 @@ limoncello = Keyboard(
         ["LH0", "LH4", "LH1", "LH3", "LH2", "RH4", "RH0", "RH2", "RH3", "RH1"],
     ],  # fmt: skip
     thumbs=(
-        [lt(sys, "GRAVE"), mt(GUI_CTL, "TAB"), mt(CTL_GUI, "ESC"), mo(nav), SFT],
-        ["SPACE", mo(sym), mt(CTL_GUI, "RET"), mt(ALT, "BSPC"), lt(fn2, "FSLH")],
+        [mt(ALT, "GRAVE"), CTL_GUI, mt(GUI_CTL, "ESC"), lt(nav, "TAB"), SFT],
+        ["SPACE", lt(sym, "RET"), CTL_GUI, lt(fn2, "BSPC"), mt(ALT, "FSLH")],
     ),
 )
 
@@ -304,7 +304,7 @@ sym.init(
 fn.init(
     rows=[
         (["F1",    "F2",    "F3",        "F4",        "F5"],  ["F6",   "F7",       "F8",       "F9",     "F10"]),
-        ([sk(SFT), sk(ALT), sk(GUI_CTL), sk(CTL_GUI), "F11"], ["F12",  "C_VOL_DN", "C_VOL_UP", "C_MUTE", vi_sav]),
+        ([sk(SFT), sk(ALT), sk(GUI_CTL), sk(CTL_GUI), "F11"], ["F12",  "C_VOL_DN", "C_VOL_UP", "C_MUTE", "C_PP"]),
         ([none,    mo(sys), none,        none,        none],  ["CAPS", "C_BRI_DN", "C_BRI_UP", mo(sys),  "PSCRN"]),
     ],  
     condition=[nav, sym],
@@ -330,27 +330,29 @@ Combo("bootloader", bootloader, ["LT0", "LT1", "RT1", "RT0"])
 Combo("reset", sys_reset, ["LT0", "RT0"])
 
 # Mod Layer Combos
-ModLayerCombo(CTL_GUI, nav, ["LH1", "LM1"])
-ModLayerCombo(GUI_CTL, nav, ["LH1", "LM2"])
-ModLayerCombo(ALT, nav, ["LH1", "LM3"])
-ModLayerCombo(SFT, nav, ["LH1", "LM4"])
+base_layers = [graphite, qwerty]
 
-ModLayerCombo([GUI_CTL, CTL_GUI], nav, ["LH1", "LM2", "LM1"])
-ModLayerCombo([GUI_CTL, ALT], nav, ["LH1", "LM2", "LM3"])
-ModLayerCombo([GUI_CTL, SFT], nav, ["LH1", "LM2", "LM4"])
-ModLayerCombo([CTL_GUI, ALT], nav, ["LH1", "LM1", "LM3"])
-ModLayerCombo([CTL_GUI, SFT], nav, ["LH1", "LM1", "LM4"])
+ModLayerCombo(CTL_GUI, nav, ["LH1", "LM1"], layers=base_layers)
+ModLayerCombo(GUI_CTL, nav, ["LH1", "LM2"], layers=base_layers)
+ModLayerCombo(ALT, nav, ["LH1", "LM3"], layers=base_layers)
+ModLayerCombo(SFT, nav, ["LH1", "LM4"], layers=base_layers)
 
-ModLayerCombo(CTL_GUI, sym, ["RH1", "LM1"])
-ModLayerCombo(GUI_CTL, sym, ["RH1", "LM2"])
-ModLayerCombo(ALT, sym, ["RH1", "LM3"])
-ModLayerCombo(SFT, sym, ["RH1", "LM4"])
+ModLayerCombo([GUI_CTL, CTL_GUI], nav, ["LH1", "LM2", "LM1"], layers=base_layers)
+ModLayerCombo([GUI_CTL, ALT], nav, ["LH1", "LM2", "LM3"], layers=base_layers)
+ModLayerCombo([GUI_CTL, SFT], nav, ["LH1", "LM2", "LM4"], layers=base_layers)
+ModLayerCombo([CTL_GUI, ALT], nav, ["LH1", "LM1", "LM3"], layers=base_layers)
+ModLayerCombo([CTL_GUI, SFT], nav, ["LH1", "LM1", "LM4"], layers=base_layers)
 
-ModLayerCombo([GUI_CTL, CTL_GUI], sym, ["RH1", "LM2", "LM1"])
-ModLayerCombo([GUI_CTL, ALT], sym, ["RH1", "LM2", "LM3"])
-ModLayerCombo([GUI_CTL, SFT], sym, ["RH1", "LM2", "LM4"])
-ModLayerCombo([CTL_GUI, ALT], sym, ["RH1", "LM1", "LM3"])
-ModLayerCombo([CTL_GUI, SFT], sym, ["RH1", "LM1", "LM4"])
+ModLayerCombo(CTL_GUI, sym, ["RH1", "LM1"], layers=base_layers)
+ModLayerCombo(GUI_CTL, sym, ["RH1", "LM2"], layers=base_layers)
+ModLayerCombo(ALT, sym, ["RH1", "LM3"], layers=base_layers)
+ModLayerCombo(SFT, sym, ["RH1", "LM4"], layers=base_layers)
+
+ModLayerCombo([GUI_CTL, CTL_GUI], sym, ["RH1", "LM2", "LM1"], layers=base_layers)
+ModLayerCombo([GUI_CTL, ALT], sym, ["RH1", "LM2", "LM3"], layers=base_layers)
+ModLayerCombo([GUI_CTL, SFT], sym, ["RH1", "LM2", "LM4"], layers=base_layers)
+ModLayerCombo([CTL_GUI, ALT], sym, ["RH1", "LM1", "LM3"], layers=base_layers)
+ModLayerCombo([CTL_GUI, SFT], sym, ["RH1", "LM1", "LM4"], layers=base_layers)
 
 if __name__ == "__main__":
   output_directory = os.path.dirname(os.path.abspath(__file__))

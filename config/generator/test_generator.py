@@ -314,6 +314,68 @@ class TestEndToEndGenerator(unittest.TestCase):
     self.assertIn("combo_test_combo {", dts)
     self.assertIn("key-positions = <1 2>;", dts)
 
+  def test_mod_layer_combo_contextual_layers(self):
+    ctl_gui = CtxKey(["LCTL", "LGUI"])
+    kb = Keyboard(
+        name="mini",
+        max_cols=2,
+        layout=[
+            ["LM1", "LM0", "RM0", "RM1"],
+            ["LH1", "LH0", "RH0", "RH1"],
+        ],
+        register=False,
+    )
+    graphite = CtxLayer(
+        "Graphite",
+        rows=[(["A", "B"], ["C", "D"])],
+        thumbs=([mo("Nav"), "LSHFT"], [thm(ctl_gui, "SPACE"), mo("Sym")]),
+        register=False,
+    )
+    qwerty = CtxLayer(
+        "Qwerty",
+        rows=[(["Q", "W"], ["E", "R"])],
+        thumbs=([mo("Nav"), "LSHFT"], [thm(ctl_gui, "SPACE"), mo("Sym")]),
+        register=False,
+    )
+    nav = CtxLayer(
+        "Nav",
+        rows=[(["N1", "N2"], ["N3", "N4"])],
+        transparent_thumbs=True,
+        register=False,
+    )
+
+    mlc = ModLayerCombo(
+        ctl_gui,
+        nav,
+        ["LH1", "LM1"],
+        layers=[graphite, qwerty],
+        register=False,
+    )
+
+    gen = KeymapGenerator(
+        keyboards=[kb],
+        layers=[graphite, qwerty, nav],
+        nodes=[],
+        mod_layer_combos=[mlc],
+    )
+    dts = gen.render_keyboard_keymap(kb)
+
+    self.assertIn("combo_LCTL_Nav_0 {", dts)
+    self.assertIn("layers = <Graphite_0 Qwerty_0>;", dts)
+    self.assertIn("combo_LGUI_Nav_1 {", dts)
+    self.assertIn("layers = <Graphite_1 Qwerty_1>;", dts)
+
+    # Verify each combo node has its own context's layers
+    c0_start = dts.index("combo_LCTL_Nav_0 {")
+    c0_end = dts.index("};", c0_start)
+    self.assertIn("layers = <Graphite_0 Qwerty_0>;", dts[c0_start:c0_end])
+    self.assertNotIn("Graphite_1", dts[c0_start:c0_end])
+
+    c1_start = dts.index("combo_LGUI_Nav_1 {")
+    c1_end = dts.index("};", c1_start)
+    self.assertIn("layers = <Graphite_1 Qwerty_1>;", dts[c1_start:c1_end])
+    self.assertNotIn("Graphite_0", dts[c1_start:c1_end])
+
 
 if __name__ == "__main__":
   unittest.main()

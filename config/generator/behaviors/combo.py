@@ -109,6 +109,7 @@ class ModLayerCombo:
       mods: Union[Any, List[Any]],
       layer: Any,
       positions: List[str],
+      layers: Optional[List[Any]] = None,
       timeout_ms: Union[int, str] = "COMBO_TERM",
       name: Optional[str] = None,
       register: bool = True,
@@ -116,6 +117,7 @@ class ModLayerCombo:
     self.mods = mods if isinstance(mods, (list, tuple)) else [mods]
     self.layer = layer
     self.positions = list(positions)
+    self.layers = list(layers) if layers else []
     self.timeout_ms = timeout_ms
     self.name = name
     if register and self not in ModLayerCombo._registry:
@@ -182,7 +184,7 @@ class ModLayerCombo:
         name=combo_name,
         key=f"&{macro_name}",
         positions=self.positions,
-        layers=[],  # Active on base layers or all layers
+        layers=self.layers,
         timeout_ms=self.timeout_ms,
         slow_release=True,
         ctx_idx=ctx_idx,
